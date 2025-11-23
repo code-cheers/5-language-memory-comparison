@@ -71,6 +71,15 @@ def ensure_rust_built() -> None:
         ) from exc
 
 
+def ensure_dart_built() -> None:
+    dart_dir = ROOT / "dart"
+    subprocess.run(
+        ["dart", "compile", "exe", "lib/main.dart", "-o", "binarytrees"],
+        cwd=dart_dir,
+        check=True,
+    )
+
+
 def run_measurement(
     target: Target,
     depth: int,
@@ -102,9 +111,7 @@ def run_measurement(
     )
 
     if not json_file.exists():
-        raise RuntimeError(
-            f"测量脚本未写入结果文件，语言={target.name}, 深度={depth}"
-        )
+        raise RuntimeError(f"测量脚本未写入结果文件，语言={target.name}, 深度={depth}")
 
     raw = json_file.read_text(encoding="utf-8").strip()
     json_file.unlink(missing_ok=True)
@@ -140,7 +147,9 @@ def format_table(rows: List[Dict[str, float]]) -> str:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="批量运行所有语言的 binary-trees 基准。")
+    parser = argparse.ArgumentParser(
+        description="批量运行所有语言的 binary-trees 基准。"
+    )
     parser.add_argument(
         "--depths",
         type=int,
@@ -162,6 +171,7 @@ def main() -> int:
     ensure_go_built()
     ensure_java_compiled()
     ensure_rust_built()
+    ensure_dart_built()
 
     go_cache = ROOT / "go" / ".gocache"
     go_env = {"GOCACHE": str(go_cache)}
@@ -172,6 +182,11 @@ def main() -> int:
             cwd=ROOT / "go",
             template=["./binarytrees", "{n}"],
             env=go_env,
+        ),
+        Target(
+            name="Dart",
+            cwd=ROOT / "dart",
+            template=["./binarytrees", "{n}"],
         ),
         Target(
             name="Java",

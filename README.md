@@ -54,17 +54,25 @@ python3 scripts/run_benchmarks.py --depths 10 16
 
 ```
 语言      | 树深度 | 峰值 RSS (MB)
----------+-----+--------------
-Go       | 10  | 5.66
-Java     | 10  | 44.42
-Node.js  | 10  | 42.64
-Python   | 10  | 7.53
-Rust     | 10  | 1.42
-Go       | 16  | 17.73
-Java     | 16  | 343.58
-Node.js  | 16  | 85.80
-Python   | 16  | 19.66
-Rust     | 16  | 8.17
+--------+-----+------------
+Go      | 10  | 13.50      
+Dart    | 10  | 13.00      
+Java    | 10  | 51.00      
+Node.js | 10  | 43.75      
+Python  | 10  | 13.25      
+Rust    | 10  | 13.00      
+Go      | 16  | 13.30      
+Dart    | 16  | 48.00      
+Java    | 16  | 244.46     
+Node.js | 16  | 88.00      
+Python  | 16  | 21.25      
+Rust    | 16  | 13.25      
+Go      | 20  | 152.40     
+Dart    | 20  | 273.82     
+Java    | 20  | 2607.30    
+Node.js | 20  | 691.69     
+Python  | 20  | 201.75     
+Rust    | 20  | 129.50 
 ```
 
 参数说明：
@@ -112,6 +120,13 @@ python3 main.py 16
 cd concurrency-memory-bench/rust
 source "$HOME/.cargo/env"
 cargo run --release -- 16
+```
+
+### Dart
+
+```bash
+cd concurrency-memory-bench/dart
+dart run lib/main.dart 16
 ```
 
 ### 内存测量脚本
